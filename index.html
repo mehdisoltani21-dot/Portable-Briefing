@@ -339,61 +339,97 @@ $('ratio').onchange = () => {
   if ($('pick').files.length) $('pick').onchange({target: $('pick')});
 };
 $('pick').onchange = async e => {
-  const units = {};
-  for (const f of e.target.files) {
-    const parts = f.webkitRelativePath.split('/');
-    if (parts.length < 3 || f.name.startsWith('.')) continue;
-    const u = units[parts[1]] ||= {texts:[], images:[]};
-    if (/\.txt$/i.test(f.name)) u.texts.push(f);
-    else if (/\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name)) u.images.push(f);
+  const files = Array.from(e.target.files || []);
+  if (!files.length) {
+    $('msg').textContent = 'هیچ فایلی از پوشه انتخاب‌شده دریافت نشد. دوباره پوشه را انتخاب کن.';
+    return;
   }
-  const names = Object.keys(units).sort(sort);
-  if (!names.length) { $('msg').textContent = 'پوشه واحدی پیدا نشد. پوشه اصلی را انتخاب کن، نه یکی از واحدها را.'; return; }
+
+  $('msg').textContent = 'پوشه انتخاب شد؛ در حال بررسی ' + files.length + ' فایل...';
   $('save').disabled = $('preview').disabled = true;
-  const skipped = [];
-  let nav = '<nav>', pages = '';
-  for (const name of names) {
-    $('msg').textContent = 'در حال آماده‌سازی: ' + name;
-    const u = units[name];
-    let note = '', photos = '';
-    for (const f of u.texts.sort((a, b) => sort(a.name, b.name))) note += format(await readText(f));
-    const pairs = new Map();
-    for (const f of u.images.sort((a, b) => sort(a.name, b.name))) {
-      const base = f.name.replace(/\.[^.]+$/, '').trim();
-      const m = base.match(/^(.*?)[\s_\-(]*(after|before|sonra|önce|بعد|قبل)\)?$/i);
-      const key = (m ? m[1] : base).trim();
-      const side = m && /^(after|sonra|بعد)$/i.test(m[2]) ? 'after' : 'before';
-      if (!pairs.has(key)) pairs.set(key, {});
-      pairs.get(key)[side] = f;
+
+  try {
+    const paths = files.map(f => ({
+      file: f,
+      parts: (f.webkitRelativePath || f.name).split('/').filter(Boolean)
+    }));
+    const secondFolders = new Set(paths.filter(x => x.parts.length >= 3).map(x => x.parts[1]));
+    const knownUnits = ['ELEKTRIK','İSG','ISG','KALİTE','KALITE','LOJİSTİK','LOJISTIK','MEKANİK','MEKANIK','ÜRETİM','URETIM','PRODUCTION','QUALITY'];
+    const norm = v => v.toLocaleUpperCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const firstName = paths[0].parts[0] || '';
+    const secondNames = [...secondFolders];
+    const firstIsUnit = knownUnits.some(n => norm(n) === norm(firstName));
+    const secondIsUnit = secondNames.some(n => knownUnits.some(k => norm(k) === norm(n)));
+    const useSecondLevel = secondIsUnit || (!firstIsUnit && secondFolders.size > 1);
+
+    const units = {};
+    let accepted = 0;
+    for (const item of paths) {
+      const f = item.file, parts = item.parts;
+      if (f.name.startsWith('.')) continue;
+      const unitName = useSecondLevel ? (parts[1] || '') : (parts[0] || '');
+      if (!unitName) continue;
+      const u = units[unitName] ||= {texts:[], images:[]};
+      if (/\.txt$/i.test(f.name)) { u.texts.push(f); accepted++; }
+      else if (/\.(jpe?g|png|webp|gif|bmp)$/i.test(f.name)) { u.images.push(f); accepted++; }
     }
-    for (const key of [...pairs.keys()].sort(sort)) {
-      const p = pairs.get(key);
-      let inner = '';
-      for (const [side, label] of [['before', 'قبل'], ['after', 'بعد']]) {
-        const f = p[side];
-        if (!f) continue;
-        try {
-          inner += '<div class="shot"><img src="' + await shrink(f) + '">' + (p.after ? '<span>' + label + '</span>' : '') + '</div>';
-        } catch { skipped.push(name + '/' + f.name); }
+
+    const names = Object.keys(units).filter(n => units[n].texts.length || units[n].images.length).sort(sort);
+    if (!names.length) {
+      $('msg').textContent = 'فایل قابل استفاده پیدا نشد. داخل پوشه باید فایل‌های TXT و عکس‌های JPG، PNG یا WEBP باشد. تعداد فایل‌های انتخاب‌شده: ' + files.length;
+      $('save').disabled = $('preview').disabled = true;
+      return;
+    }
+
+    const skipped = [];
+    let nav = '<nav>', pages = '';
+    for (const name of names) {
+      $('msg').textContent = 'در حال آماده‌سازی واحد ' + name + '...';
+      const u = units[name];
+      let note = '', photos = '';
+      for (const f of u.texts.sort((a, b) => sort(a.name, b.name))) note += format(await readText(f));
+      const pairs = new Map();
+      for (const f of u.images.sort((a, b) => sort(a.name, b.name))) {
+        const base = f.name.replace(/\.[^.]+$/, '').trim();
+        const m = base.match(/^(.*?)[\s_\-(]*(after|before|sonra|önce|بعد|قبل)\)?$/i);
+        const key = (m ? m[1] : base).trim();
+        const side = m && /^(after|sonra|بعد)$/i.test(m[2]) ? 'after' : 'before';
+        if (!pairs.has(key)) pairs.set(key, {});
+        pairs.get(key)[side] = f;
       }
-      if (inner) photos += '<figure data-id="' + esc(name + '/' + key + '/' + (p.before || p.after).size) + '"' + (p.before && p.after ? ' class="pair"' : '') + '>' + inner + '</figure>';
+      for (const key of [...pairs.keys()].sort(sort)) {
+        const p = pairs.get(key);
+        let inner = '';
+        for (const [side, label] of [['before', 'قبل'], ['after', 'بعد']]) {
+          const f = p[side];
+          if (!f) continue;
+          try {
+            inner += '<div class="shot"><img src="' + await shrink(f) + '">' + (p.after ? '<span>' + label + '</span>' : '') + '</div>';
+          } catch { skipped.push(name + '/' + f.name); }
+        }
+        if (inner) photos += '<figure data-id="' + esc(name + '/' + key + '/' + (p.before || p.after).size) + '"' + (p.before && p.after ? ' class="pair"' : '') + '>' + inner + '</figure>';
+      }
+      nav += '<button>' + esc(name) + '</button>';
+      pages += '<section data-view="text"><main><div class="sub"><button type="button" data-v="text">متن</button><button type="button" data-v="photos">عکس</button></div>' + '<div class="note"><h2 class="unit">' + esc(name) + '</h2><div class="text" dir="auto" contenteditable="true">' + note + '</div></div>' + '<div class="photos">' + photos + '</div></main></section>';
     }
-    nav += '<button>' + esc(name) + '</button>';
-    pages += '<section data-view="text"><main><div class="sub"><button type="button" data-v="text">متن</button><button type="button" data-v="photos">عکس</button></div>' + '<div class="note"><h2 class="unit">' + esc(name) + '</h2><div class="text" dir="auto" contenteditable="true">' + note + '</div></div>' + '<div class="photos">' + photos + '</div></main></section>';
+    $('report').innerHTML = nav + '</nav>' + pages + '<div id="zoom"><img></div>';
+    document.querySelectorAll('#report .text').forEach(t => t.insertAdjacentHTML('beforebegin', TOOLBAR));
+    document.querySelectorAll('#report .text').forEach(box => {
+      try {
+        const kept = localStorage.getItem('5s:' + box.closest('section').querySelector('h2.unit').textContent);
+        if (kept) box.innerHTML = kept;
+      } catch {}
+      update(box);
+    });
+    await setupAfter();
+    activate();
+    $('save').disabled = $('preview').disabled = false;
+    $('msg').textContent = names.length + ' واحد آماده شد؛ ' + accepted + ' فایل متن و عکس شناسایی شد. حجم عکس‌ها حدود ' + ([...document.querySelectorAll('#report figure img')].reduce((t, i) => t + i.src.length, 0) / 1048576).toFixed(1) + ' مگابایت.' + (skipped.length ? ' این عکس‌ها خوانده نشدند: ' + skipped.join('، ') : '');
+  } catch (err) {
+    console.error(err);
+    $('msg').textContent = 'هنگام پردازش پوشه خطا رخ داد: ' + (err && err.message ? err.message : err) + '؛ لطفاً یک‌بار صفحه را تازه‌سازی و دوباره امتحان کن.';
+    $('save').disabled = $('preview').disabled = true;
   }
-  $('report').innerHTML = nav + '</nav>' + pages + '<div id="zoom"><img></div>';
-  document.querySelectorAll('#report .text').forEach(t => t.insertAdjacentHTML('beforebegin', TOOLBAR));
-  document.querySelectorAll('#report .text').forEach(box => {
-    try {
-      const kept = localStorage.getItem('5s:' + box.closest('section').querySelector('h2.unit').textContent);
-      if (kept) box.innerHTML = kept;
-    } catch {}
-    update(box);
-  });
-  await setupAfter();
-  activate();
-  $('save').disabled = $('preview').disabled = false;
-  $('msg').textContent = names.length + ' واحد آماده شد. حجم عکس‌ها حدود ' + ([...document.querySelectorAll('#report figure img')].reduce((t, i) => t + i.src.length, 0) / 1048576).toFixed(1) + ' مگابایت.' + (skipped.length ? ' این عکس‌ها خوانده نشدند: ' + skipped.join('، ') : '');
 };
 
 function build() {
