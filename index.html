@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17252a">
+<meta name="description" content="سازنده و ویرایشگر گزارش تصویری 5S کارخانه">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>سازنده گزارش 5S</title>
 <style id="css">
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Vazirmatn:wght@400;700;800&display=swap');
@@ -403,7 +410,19 @@ function build() {
     t.removeAttribute('contenteditable');
     if (!t.textContent.trim()) t.remove();
   });
-  const html = '<!DOCTYPE html><html lang="fa" dir="rtl" style="' + (document.documentElement.getAttribute('style') || '') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + title + '</title><style>' + $('css').textContent + '</style></head><body class="' + document.body.className + '">' + document.querySelector('header').outerHTML + out.innerHTML + '<script>(' + activate.toString() + ')()<\/script></body></html>';
+  const html = '<!DOCTYPE html><html lang="fa" dir="rtl" style="' + (document.documentElement.getAttribute('style') || '') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + title + '</title><style>' + $('css').textContent + '</style></head><body class="' + document.body.className + '">' + document.querySelector('header').outerHTML + out.innerHTML + '<script>(' + activate.toString() + ')()<\/script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" })
+      .then(registration => {
+        registration.update().catch(() => {});
+      })
+      .catch(error => console.warn("ثبت Service Worker ناموفق بود:", error));
+  });
+}
+</script>
+</body></html>';
   return URL.createObjectURL(new Blob([html], {type:'text/html'}));
 }
 $('preview').onclick = () => window.open(build(), '_blank');
