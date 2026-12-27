@@ -95,6 +95,53 @@ figure.pair{border:2px solid var(--accent);border-radius:10px;padding:8px;gap:10
 .unitwrap .unitname{flex:none;width:100%;margin-top:-20px;padding:0 0 4px;box-sizing:border-box;position:relative}
 @media(max-width:600px){.s5l{display:none}.unitwrap{padding:4px 12px 8px}.unitwrap .unitname{margin-top:-10px}}
 @media print{.s5{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.hid{display:none!important}
+.text li[data-n]::before,figure[data-n]::before{content:attr(data-n) ". "}
+figure[data-n]::before{content:attr(data-n)}
+.tag{display:inline-block;font-size:12px;line-height:1.7;padding:0 8px;margin-inline-start:8px;border-radius:999px;background:#0001;white-space:nowrap;font-weight:400;color:inherit}
+.tag.due{background:#ffcb0855}.tag.late{background:#d93025;color:#fff;font-weight:700}.tag.late::after{content:" • دیرکرد"}
+.text li.late{border-color:#d93025}
+.fbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}
+.fbar .q{font:inherit;flex:1 1 200px;min-width:0;height:34px;box-sizing:border-box;padding:2px 12px;border:1px solid #999;border-radius:999px}
+.fbar button{height:34px;padding:2px 14px;border-radius:999px}
+.fbar .cnt{font-size:12px;opacity:.7}
+.uprog{margin:0 0 10px;font-size:14px}.uprog .pbar{margin-top:4px}
+.pbar{height:12px;border-radius:999px;background:#8883;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent)}.pbar i.full{background:#1e8e3e}
+.pill{display:inline-block;padding:0 10px;border-radius:999px;background:#8883;font-size:12px;line-height:1.8}.pill.red{background:#d93025;color:#fff}
+#sum .sumh{margin:6px 0 10px}
+#sum .big{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}#sum .big b{font-size:48px;line-height:1.1}
+#sum .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
+#sum .st{border:1px solid #8886;border-radius:10px;padding:6px 10px;text-align:center;font-size:13px}#sum .st b{display:block;font-size:24px;line-height:1.3}
+#sum .st.ok b{color:#1e8e3e}#sum .st.bad b{color:#d93025}
+#sum .urow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 0;border-top:1px solid #8884;cursor:pointer}
+#sum .urow:first-of-type{border-top:0}
+#sum .urow .nm{min-width:120px;font-weight:800;font-family:Montserrat,Vazirmatn,sans-serif}
+#sum .urow .pbar{flex:1 1 140px}#sum .urow .pc{font-size:13px;white-space:nowrap}
+#sum .tw{overflow-x:auto}#sum table{width:100%;border-collapse:collapse;font-size:14px}
+#sum th,#sum td{border:1px solid #8886;padding:4px 10px;text-align:right}#sum th{background:#8882}
+#sum .redtxt{color:#d93025;font-weight:700}
+body:not(.light) .tag{background:#ffffff22}body:not(.light) .tag.due{background:#ffcb0840}body:not(.light) .tag.late{background:#d93025}
+body:not(.light) .fbar .q{background:#22252a;color:#e8e8e8;border-color:#555b63}
+@media print{.fbar{display:none!important}#sum .urow{cursor:default}.pbar,.pill.red,.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(max-width:600px){#sum th,#sum td{padding:3px 6px;font-size:12px}#sum .big b{font-size:40px}}
+#sum td:last-child{white-space:nowrap}
+
+.meta-editor{margin:10px 0 16px;padding:12px 14px;border:1px solid #59636b;border-radius:12px;background:#30343a;color:#fff;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px}
+.meta-editor input{font:inherit;border:1px solid #9aa3aa;border-radius:7px;padding:6px 9px;max-width:220px;background:#fff;color:#17252a}
+.unit-owner{min-width:190px}.item-due-editor{display:inline-flex;align-items:center;gap:5px;margin:6px 8px 0 0;padding:2px 6px;border-radius:7px;background:#41464d;color:#fff;font-size:12px;vertical-align:middle}
+.item-due-editor input{width:112px;font:inherit;border:1px solid #aaa;border-radius:5px;padding:2px 5px;background:#fff;color:#17252a;direction:ltr;text-align:center}
+.meta-hint{font-size:11px;opacity:.8}.unit-owner-tag{display:inline-block;margin:4px 8px;padding:2px 8px;border-radius:20px;background:#345b4b;color:#fff;font-size:12px}
+body.light .meta-editor{background:#edf2f4;color:#17252a}.meta-editor label{font-weight:700}
+.owner-setup{margin:12px 0;padding:14px 16px;border:1px solid #9aa3aa;border-radius:12px;background:#fff;color:#17252a}
+.owner-setup h3{margin:0 0 8px}.owner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 14px}
+.owner-row{display:flex;align-items:center;gap:8px}.owner-row label{min-width:90px;font-weight:700}.owner-row input{min-width:0;flex:1;font:inherit;padding:6px 9px;border:1px solid #aaa;border-radius:7px}
+.unit-owner-display{margin:6px 0 12px;font-size:14px;font-weight:700;color:#1e8e3e}
+.text li{display:list-item;position:relative;padding:8px 40px 8px 8px;border-bottom:1px solid #8885;min-height:28px;line-height:1.9}
+.text li::after{content:"";position:absolute;right:8px;top:14px;width:18px;height:18px;border:2px solid #888;border-radius:4px;cursor:pointer;text-align:center;line-height:18px;font-weight:bold}
+.text li.done::after{content:"✔";background:#1e8e3e;border-color:#1e8e3e;color:#fff}
+.text li.done{text-decoration:line-through;opacity:.55}
+@media print{.owner-setup,.meta-editor{display:none!important}}
 </style>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -173,7 +220,8 @@ body:not(.light) .tools{--card:#1c1f24;--soft:#2a2f36;--line:#343a42;--muted:#a9
     </div>
   </div>
 
-  <p id="msg" class="status">پوشه‌ای را انتخاب کن که شش پوشه واحدها داخلش است.</p>
+  <p id="msg" class="status">پوشه‌ای را انتخاب کن که پوشه واحدها داخلش است.</p>
+  <div id="ownerSetup" class="owner-setup" hidden><h3>تعریف مسئول هر واحد</h3><div class="owner-grid"></div><small>نام مسئول هر واحد را فقط همین‌جا یک‌بار وارد کن؛ در گزارش، بالای همان واحد نمایش داده می‌شود.</small></div>
 
   <details class="help" open>
     <summary>راهنمای ساختار پوشه‌ها</summary>
@@ -190,6 +238,7 @@ body:not(.light) .tools{--card:#1c1f24;--soft:#2a2f36;--line:#343a42;--muted:#a9
       </li>
       <li>عکس قبل و بعد: دو عکس با یک اسم مشترک که آخرش «قبل» و «بعد» (یا <bdi>before</bdi> و <bdi>after</bdi>) باشد، مثل «تابلو برق قبل» و «تابلو برق بعد».</li>
       <li>در فایل متن: خط شروع‌شده با <bdi>#</bdi> عنوان می‌شود و خط شروع‌شده با <bdi>!!</bdi> به‌صورت هشدار قرمز نشان داده می‌شود.</li>
+      <li>هر اقدام را در یک خط مستقل از فایل TXT بنویس؛ هر خط یک ردیف جداگانه در گزارش می‌شود. مسئول واحد از بخش «تعریف مسئول هر واحد» تعیین می‌شود و مهلت هر اقدام را داخل سایت وارد می‌کنی.</li>
     </ul>
   </details>
 </main>
@@ -206,8 +255,9 @@ function format(text) {
     let t = esc(line.trim()).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
     if (!t) continue;
     if (t.startsWith('#')) { heads += '<h3 dir="auto">' + t.replace(/^#+\s*/, '') + '</h3>'; continue; }
-    const alert = t.startsWith('!! ');
-    t = t.replace(/^(!!|-|•|[0-9۰-۹]+[.)\-])\s*/, '');
+    const alert = t.startsWith('!!');
+    t = t.replace(/^!!\s*/, '').replace(/^(?:-|•|[0-9۰-۹]+[.)\-])\s*/, '');
+    if (!t.trim()) continue;
     items += '<li dir="auto"' + (alert ? ' class="alert"' : '') + '>' + t + '</li>';
   }
   return heads + '<ol>' + (items || '<li><br></li>') + '</ol>';
@@ -271,6 +321,143 @@ function activate() {
   z.onclick = () => z.style.display = 'none';
 }
 
+
+// خلاصه مدیریتی، دیرکرد و فیلتر؛ داخل فایل خروجی هم کپی می‌شود (باید مستقل باشد)
+function extras() {
+  const fa = '۰۱۲۳۴۵۶۷۸۹', ar = '٠١٢٣٤٥٦٧٨٩';
+  const dig = s => (s || '').replace(/[۰-۹]/g, c => fa.indexOf(c)).replace(/[٠-٩]/g, c => ar.indexOf(c));
+  const norm = s => dig(s).replace(/ي/g, 'ی').replace(/ك/g, 'ک').replace(/\u200c/g, ' ').toLowerCase();
+  const fmt = n => (+n).toLocaleString('fa-IR');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const pct = (d, t) => t ? Math.round(d * 100 / t) : 0;
+  let today = null;
+  try {
+    const p = {};
+    new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', {year:'numeric', month:'numeric', day:'numeric'}).formatToParts(new Date()).forEach(x => p[x.type] = +x.value);
+    if (p.year > 1300 && p.year < 1700) today = p;
+  } catch (e) {}
+  const g = new Date(), gnow = {year: g.getFullYear(), month: g.getMonth() + 1, day: g.getDate()};
+  const num = o => o.year * 10000 + o.month * 100 + o.day;
+  const isLate = due => {
+    const m = dig(due).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);
+    if (!m) return false;
+    const d = {year: +m[1], month: +m[2], day: +m[3]};
+    const ref = d.year < 1700 ? today : gnow;
+    return !!ref && num(d) < num(ref);
+  };
+  const units = () => [...document.querySelectorAll('section')].filter(s => s.id !== 'sum');
+  const bar = (d, t) => '<div class="pbar"><i class="' + (t && d === t ? 'full' : '') + '" style="width:' + pct(d, t) + '%"></i></div>';
+  const plain = li => { const c = li.cloneNode(true); c.querySelectorAll('.tag').forEach(x => x.remove()); return c.textContent.trim(); };
+
+  function applyF(sec) {
+    const fb = sec.querySelector('.fbar');
+    if (!fb) return;
+    const on = fb.querySelector('button.on');
+    const f = on ? on.dataset.f : 'all';
+    const q = norm(fb.querySelector('.q').value.trim());
+    const all = [...sec.querySelectorAll('.text li')];
+    const figs = [...sec.querySelectorAll('figure')];
+    const active = f !== 'all' || !!q;
+    const s = getSelection();
+    const an = s && s.anchorNode;
+    const el = an && (an.nodeType === 1 ? an : an.parentElement);
+    const cur = el && el.closest ? el.closest('.text li') : null;
+    let shown = 0;
+    all.forEach((li, i) => {
+      const done = li.classList.contains('done');
+      let ok = f === 'all' || (f === 'open' && !done) || (f === 'done' && done) || (f === 'late' && li.classList.contains('late'));
+      if (ok && q) ok = norm(li.textContent).includes(q);
+      if (li === cur) ok = true;
+      li.classList.toggle('hid', !ok);
+      if (active) li.dataset.n = i + 1; else li.removeAttribute('data-n');
+      if (figs[i]) {
+        figs[i].classList.toggle('hid', !ok);
+        if (active) figs[i].dataset.n = i + 1; else figs[i].removeAttribute('data-n');
+      }
+      if (ok) shown++;
+    });
+    figs.slice(all.length).forEach(fg => fg.classList.toggle('hid', active));
+    fb.querySelector('.cnt').textContent = active ? 'نمایش ' + fmt(shown) + ' از ' + fmt(all.length) : '';
+  }
+
+  function refresh() {
+    const data = units().map(sec => {
+      const lis = [...sec.querySelectorAll('.text li')].filter(li => li.textContent.trim());
+      lis.forEach(li => {
+        const done = li.classList.contains('done');
+        const late = !!li.dataset.due && !done && isLate(li.dataset.due);
+        li.classList.toggle('late', late);
+        const t = li.querySelector('.tag.due');
+        if (t) t.classList.toggle('late', late);
+      });
+      const done = lis.filter(li => li.classList.contains('done')).length;
+      const late = lis.filter(li => li.classList.contains('late')).length;
+      const figs = sec.querySelectorAll('figure').length;
+      const pr = sec.querySelector('.uprog');
+      if (pr) pr.innerHTML = lis.length
+        ? '<b>' + fmt(done) + '</b> از <b>' + fmt(lis.length) + '</b> مورد انجام شد (' + fmt(pct(done, lis.length)) + '٪)' + (late ? ' · <span class="pill red">' + fmt(late) + ' دیرکرد</span>' : '') + bar(done, lis.length)
+        : '';
+      return {sec, name: (sec.querySelector('h2.unit') || {}).textContent || '', owner: (sec.querySelector('.unit-owner-display') || {}).textContent.replace(/^👤 مسئول واحد:\s*/, '') || '—', lis, done, late, figs};
+    });
+    const sb = document.getElementById('sumbody');
+    if (sb) {
+      const T = data.reduce((a, u) => ({n: a.n + u.lis.length, d: a.d + u.done, l: a.l + u.late, f: a.f + u.figs}), {n: 0, d: 0, l: 0, f: 0});
+      let h = '<div class="note"><h2 class="sumh">خلاصه مدیریتی</h2>';
+      if (!T.n) h += '<p>هنوز موردی ثبت نشده است.</p>';
+      else h += '<div class="big"><b>' + fmt(pct(T.d, T.n)) + '٪</b><span>پیشرفت کل</span></div>' + bar(T.d, T.n)
+        + '<div class="stats"><div class="st"><b>' + fmt(T.n) + '</b>کل موارد</div><div class="st ok"><b>' + fmt(T.d) + '</b>انجام‌شده</div><div class="st"><b>' + fmt(T.n - T.d) + '</b>باز</div><div class="st' + (T.l ? ' bad' : '') + '"><b>' + fmt(T.l) + '</b>دیرکرد</div><div class="st"><b>' + fmt(T.f) + '</b>عکس</div></div>';
+      h += '</div>';
+      if (data.length) {
+        h += '<div class="note"><h2 class="sumh">وضعیت واحدها</h2>';
+        data.forEach((u, i) => {
+          h += '<div class="urow" data-go="' + (i + 1) + '"><span class="nm">' + esc(u.name) + '</span>' + bar(u.done, u.lis.length)
+            + '<span class="pc">' + fmt(u.done) + ' از ' + fmt(u.lis.length) + ' (' + fmt(pct(u.done, u.lis.length)) + '٪)</span>'
+            + (u.late ? '<span class="pill red">' + fmt(u.late) + ' دیرکرد</span>' : '') + '<span class="pill">🖼 ' + fmt(u.figs) + '</span></div>';
+        });
+        h += '</div>';
+      }
+      const lateRows = [];
+      data.forEach(u => u.lis.filter(li => li.classList.contains('late')).forEach(li => lateRows.push([u.name, plain(li), u.owner, li.dataset.due || '—'])));
+      if (lateRows.length) {
+        h += '<div class="note"><h2 class="sumh">موارد دیرکرد</h2><div class="tw"><table><tr><th>واحد</th><th>مورد</th><th>مسئول</th><th>مهلت</th></tr>'
+          + lateRows.slice(0, 50).map(r => '<tr>' + r.map(c => '<td dir="auto">' + esc(c) + '</td>').join('') + '</tr>').join('') + '</table></div>'
+          + (lateRows.length > 50 ? '<p>و ' + fmt(lateRows.length - 50) + ' مورد دیگر</p>' : '') + '</div>';
+      }
+      const own = {};
+      data.forEach(u => u.lis.forEach(li => {
+        const o = li.dataset.owner; if (!o) return;
+        const r = own[o] ||= {open: 0, late: 0, done: 0};
+        if (li.classList.contains('done')) r.done++; else { r.open++; if (li.classList.contains('late')) r.late++; }
+      }));
+      const names = Object.keys(own).sort((a, b) => own[b].late - own[a].late || own[b].open - own[a].open);
+      if (names.length) {
+        h += '<div class="note"><h2 class="sumh">بر اساس مسئول</h2><div class="tw"><table><tr><th>مسئول</th><th>باز</th><th>دیرکرد</th><th>انجام‌شده</th></tr>'
+          + names.map(n => '<tr><td dir="auto">' + esc(n) + '</td><td>' + fmt(own[n].open) + '</td><td' + (own[n].late ? ' class="redtxt"' : '') + '>' + fmt(own[n].late) + '</td><td>' + fmt(own[n].done) + '</td></tr>').join('') + '</table></div></div>';
+      }
+      sb.innerHTML = h;
+    }
+    units().forEach(applyF);
+  }
+
+  units().forEach(sec => {
+    const fb = sec.querySelector('.fbar');
+    if (!fb) return;
+    fb.querySelector('.q').oninput = () => applyF(sec);
+    fb.querySelectorAll('button').forEach(b => b.onclick = () => {
+      fb.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      applyF(sec);
+    });
+  });
+  const sb = document.getElementById('sumbody');
+  if (sb) sb.onclick = e => {
+    const r = e.target.closest('[data-go]');
+    const t = document.querySelectorAll('nav button')[r ? +r.dataset.go : -1];
+    if (t) { t.click(); window.scrollTo(0, 0); }
+  };
+  window.refreshReport = refresh;
+  refresh();
+}
+
 // نوار ابزار قالب‌بندی
 const opts = (cmd, head, list) => '<select data-cmd="' + cmd + '"><option value="">' + head + '</option>' + list.map(([v, n]) => '<option value="' + v + '">' + n + '</option>').join('') + '</select>';
 const color = (attr, label, value) => '<label>' + label + ' <input type="color" ' + attr + ' value="' + value + '"></label>';
@@ -305,8 +492,8 @@ $('report').addEventListener('input', e => {
 });
 // تیک کنار هر آیتم
 $('report').addEventListener('mousedown', e => {
-  const li = e.target.closest('.text[contenteditable] li');
-  if (!li || e.clientX - li.getBoundingClientRect().left > 34) return;
+  const li = e.target.closest('.text li');
+  if (!li || e.clientX - li.getBoundingClientRect().right > 34) return;
   e.preventDefault();
   li.classList.toggle('done');
   update(li.closest('.text'));
@@ -335,7 +522,14 @@ function update(box) {
   const page = box.closest('section');
   const items = box.querySelectorAll('li');
   page.querySelectorAll('figure').forEach((f, i) => f.classList.toggle('done', !!items[i] && items[i].classList.contains('done')));
-  try { localStorage.setItem('5s:' + page.querySelector('h2.unit').textContent, box.innerHTML); } catch {}
+  try {
+    const c = box.cloneNode(true);
+    c.querySelectorAll('.hid,.late').forEach(e => e.classList.remove('hid', 'late'));
+    c.querySelectorAll('.item-due-editor,.tag.due,.tag.own').forEach(e => e.remove());
+    c.querySelectorAll('li').forEach(li => { li.removeAttribute('data-n'); li.removeAttribute('data-owner'); li.removeAttribute('data-due'); });
+    localStorage.setItem('5s:' + page.querySelector('h2.unit').textContent, c.innerHTML);
+  } catch {}
+  if (window.refreshReport) refreshReport();
 }
 $('report').addEventListener('input', e => {
   const box = e.target.closest('.text');
@@ -364,6 +558,83 @@ $('report').addEventListener('change', async e => {
     t.value = '';
   }
 });
+
+
+// مسئول هر واحد در بخش مستقل بالای گزارش تعریف می‌شود؛ مهلت هر اقدام در ردیف خودش ثبت می‌شود.
+function initUnitOwners(names) {
+  const root = $('ownerSetup');
+  const grid = root.querySelector('.owner-grid');
+  grid.innerHTML = '';
+  names.forEach(name => {
+    const row = document.createElement('div');
+    row.className = 'owner-row';
+    const label = document.createElement('label'); label.textContent = name;
+    const input = document.createElement('input'); input.type = 'text'; input.placeholder = 'نام مسئول واحد'; input.dataset.unit = name;
+    try { input.value = localStorage.getItem('5s-owner:' + name) || ''; } catch {}
+    input.addEventListener('input', () => {
+      try { localStorage.setItem('5s-owner:' + name, input.value.trim()); } catch {}
+      const targetSection = [...document.querySelectorAll('#report section[data-unit]')].find(sec => sec.dataset.unit === name);
+      const display = targetSection && targetSection.querySelector('.unit-owner-display');
+      if (display) display.textContent = input.value.trim() ? '👤 مسئول واحد: ' + input.value.trim() : '👤 مسئول واحد: تعیین نشده';
+    });
+    row.append(label, input); grid.append(row);
+  });
+  root.hidden = false;
+}
+
+function initDirectMeta() {
+  document.querySelectorAll('#report section:not(#sum)').forEach(sec => {
+    const unit = sec.querySelector('h2.unit');
+    const box = sec.querySelector('.text');
+    if (!unit || !box) return;
+    const key = unit.textContent.trim();
+    let savedMeta = {};
+    try { savedMeta = JSON.parse(localStorage.getItem('5s-meta:' + key) || '{}'); } catch {}
+    const display = document.createElement('div');
+    display.className = 'unit-owner-display';
+    let owner = '';
+    try { owner = localStorage.getItem('5s-owner:' + key) || ''; } catch {}
+    display.textContent = owner ? '👤 مسئول واحد: ' + owner : '👤 مسئول واحد: تعیین نشده';
+    unit.insertAdjacentElement('afterend', display);
+    box.querySelectorAll('.item-due-editor,.tag.own,.tag.due').forEach(tag => tag.remove());
+    const lis = [...box.querySelectorAll('li')];
+    lis.forEach((li, index) => {
+      li.removeAttribute('data-owner');
+      const wrap = document.createElement('span');
+      wrap.className = 'item-due-editor';
+      wrap.contentEditable = 'false';
+      wrap.innerHTML = '📅 مهلت <input type="text" inputmode="numeric" placeholder="1405/10/15" aria-label="مهلت انجام آیتم">';
+      const input = wrap.querySelector('input');
+      input.value = (savedMeta.due && savedMeta.due[index]) || li.dataset.due || '';
+      li.appendChild(wrap);
+      setItemDue(li, input.value);
+      input.addEventListener('change', () => {
+        const v = input.value.trim();
+        if (v && !/^\d{4}[\/-]\d{1,2}[\/-]\d{1,2}$/.test(normalizeDate(v))) {
+          alert('مهلت را به شکل سال/ماه/روز وارد کن؛ مثال: 1405/10/15');
+          input.focus(); return;
+        }
+        setItemDue(li, v); saveMeta();
+        if (window.refreshReport) refreshReport();
+      });
+    });
+    function normalizeDate(v) { return String(v).replace(/[۰-۹]/g, c => '۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g, c => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/-/g, '/'); }
+    function setItemDue(li, value) {
+      const v = value.trim();
+      if (v) li.dataset.due = v; else li.removeAttribute('data-due');
+      let tag = li.querySelector('.tag.due');
+      if (v) {
+        if (!tag) { tag = document.createElement('span'); tag.className = 'tag due'; tag.contentEditable = 'false'; li.insertBefore(tag, wrapBefore(li)); }
+        tag.textContent = '📅 ' + v;
+      } else if (tag) tag.remove();
+    }
+    function wrapBefore(li) { return li.querySelector('.item-due-editor'); }
+    function saveMeta() {
+      const due = [...box.querySelectorAll('li')].map(li => li.querySelector('.item-due-editor input')?.value.trim() || '');
+      try { localStorage.setItem('5s-meta:' + key, JSON.stringify({due})); } catch {}
+    }
+  });
+}
 
 $('theme').onclick = () => document.body.classList.toggle('light');
 $('title').oninput = e => $('head').textContent = e.target.value;
@@ -433,9 +704,11 @@ $('pick').onchange = async e => {
   }
   const names = Object.keys(units).sort(sort);
   if (!names.length) { $('msg').textContent = 'پوشه واحدی پیدا نشد. پوشه اصلی را انتخاب کن، نه یکی از واحدها را.'; return; }
+  initUnitOwners(names);
   $('save').disabled = $('preview').disabled = true;
   const skipped = [];
-  let nav = '<nav>', pages = '';
+  let nav = '<nav><button>SUMMARY</button>', pages = '<section id="sum"><main><div id="sumbody"></div></main></section>';
+  const FBAR = '<div class="uprog"></div><div class="fbar"><input type="search" class="q" placeholder="🔍 جستجو در موارد، مسئول یا تاریخ"><button type="button" data-f="all" class="on">همه</button><button type="button" data-f="open">باز</button><button type="button" data-f="done">انجام‌شده</button><button type="button" data-f="late">دیرکرد</button><span class="cnt"></span></div>';
   for (const name of names) {
     $('msg').textContent = 'در حال آماده‌سازی: ' + name;
     const u = units[name];
@@ -463,10 +736,9 @@ $('pick').onchange = async e => {
       if (inner) photos += '<figure data-id="' + esc(name + '/' + key + '/' + (p.before || p.after).size) + '"' + (p.before && p.after ? ' class="pair"' : '') + '>' + inner + '</figure>';
     }
     nav += '<button>' + esc(name) + '</button>';
-    pages += '<section data-view="text"><main><div class="sub"><button type="button" data-v="text">متن</button><button type="button" data-v="photos">عکس</button></div>' + '<div class="note"><h2 class="unit">' + esc(name) + '</h2><div class="text" dir="auto" contenteditable="true">' + note + '</div></div>' + '<div class="photos">' + photos + '</div></main></section>';
+    pages += '<section data-view="text" data-unit="' + esc(name) + '"><main><div class="sub"><button type="button" data-v="text">متن</button><button type="button" data-v="photos">عکس</button></div>' + FBAR + '<div class="note"><h2 class="unit">' + esc(name) + '</h2><div class="text" dir="auto">' + note + '</div></div>' + '<div class="photos">' + photos + '</div></main></section>';
   }
   $('report').innerHTML = nav + '</nav>' + pages + '<div id="zoom"><img></div>';
-  document.querySelectorAll('#report .text').forEach(t => t.insertAdjacentHTML('beforebegin', TOOLBAR));
   document.querySelectorAll('#report .text').forEach(box => {
     try {
       const kept = localStorage.getItem('5s:' + box.closest('section').querySelector('h2.unit').textContent);
@@ -474,8 +746,10 @@ $('pick').onchange = async e => {
     } catch {}
     update(box);
   });
+  initDirectMeta();
   await setupAfter();
   activate();
+  extras();
   $('save').disabled = $('preview').disabled = false;
   $('msg').textContent = names.length + ' واحد آماده شد. حجم عکس‌ها حدود ' + ([...document.querySelectorAll('#report figure img')].reduce((t, i) => t + i.src.length, 0) / 1048576).toFixed(1) + ' مگابایت.' + (skipped.length ? ' این عکس‌ها خوانده نشدند: ' + skipped.join('، ') : '');
 };
@@ -495,7 +769,10 @@ loadIcon();
 function build() {
   const title = esc($('title').value);
   const out = $('report').cloneNode(true);
-  out.querySelectorAll('.add').forEach(b => b.remove());
+  out.querySelectorAll('.add,.meta-editor,.item-due-editor').forEach(b => b.remove());
+  out.querySelectorAll('.hid').forEach(e => e.classList.remove('hid'));
+  out.querySelectorAll('[data-n]').forEach(e => e.removeAttribute('data-n'));
+  out.querySelectorAll('.fbar').forEach(fb => { fb.querySelector('.cnt').textContent = ''; fb.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === 'all')); });
   out.querySelectorAll('.bar').forEach(b => b.remove());
   // اگر گوشی گیرنده اسکریپت اجرا نکند، همه واحدها و عکس‌ها دیده شوند
   out.querySelectorAll('section').forEach(p => { p.style.display = ''; p.removeAttribute('data-view'); });
@@ -506,7 +783,7 @@ function build() {
     t.removeAttribute('contenteditable');
     if (!t.textContent.trim()) t.remove();
   });
-  const html = '<!DOCTYPE html><html lang="fa" dir="rtl" style="' + (document.documentElement.getAttribute('style') || '') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + title + '</title>' + (ICON ? '<link rel="icon" href="' + ICON + '">' : '') + '<style>' + $('css').textContent + '</style></head><body class="' + document.body.className + '">' + document.querySelector('header').outerHTML + out.innerHTML + '<script>(' + activate.toString() + ')()<\/script></body></html>';
+  const html = '<!DOCTYPE html><html lang="fa" dir="rtl" style="' + (document.documentElement.getAttribute('style') || '') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + title + '</title>' + (ICON ? '<link rel="icon" href="' + ICON + '">' : '') + '<style>' + $('css').textContent + '</style></head><body class="' + document.body.className + '">' + document.querySelector('header').outerHTML + out.innerHTML + '<script>(' + activate.toString() + ')();(' + extras.toString() + ')()<\/script></body></html>';
   return URL.createObjectURL(new Blob([html], {type:'text/html'}));
 }
 $('preview').onclick = async () => {
